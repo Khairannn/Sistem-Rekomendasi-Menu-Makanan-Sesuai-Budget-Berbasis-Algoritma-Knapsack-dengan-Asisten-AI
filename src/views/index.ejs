@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+<h1>Halo, <%= user.name %>. Mau makan apa hari ini?</h1>
+<form class="card" method="post" action="/recommend" data-loading>
+  <label>Asisten AI
+    <input name="command" id="command" value="<%= command %>" maxlength="300" placeholder="uangku 30 ribu, alergi udang">
+  </label>
+  <p class="chips">
+    <button type="button" data-fill="uangku 30 ribu, alergi udang">30 ribu, tanpa udang</button>
+    <button type="button" data-fill="budget 40rb">Budget 40rb</button>
+  </p>
+  <label>Atau isi budget harian (Rp)
+    <input type="number" name="budget" min="1000" max="1000000" step="500" value="<%= budget %>">
+  </label>
+  <fieldset>
+    <legend>Alergi (tersimpan di akunmu)</legend>
+    <% allergens.forEach(a => { %>
+      <label class="check"><input type="checkbox" name="allergies" value="<%= a.name %>" <%= mine.includes(a.name) ? 'checked' : '' %>> <%= a.name %></label>
+    <% }) %>
+  </fieldset>
+  <button>Cari menu terbaik</button>
+</form>
+<% if (parsed) { %>
+  <p class="muted">Perintah dibaca oleh <%= parsed.source === 'ai' ? 'AI' : 'pembaca sederhana (AI tidak aktif)' %>: budget <%= parsed.budget ? rupiah(parsed.budget) : 'tidak disebut' %>, alergi <%= parsed.allergies.join(', ') || 'tidak disebut' %>.</p>
+<% } %>
+<% if (error) { %><p class="alert"><%= error %></p><% } %>
+<% if (result) { %>
+  <% result.options.forEach((o, n) => { %>
+    <div data-option <%= n ? 'hidden' : '' %>>
+      <h2>Pilihan <%= n + 1 %> dari <%= result.options.length %></h2>
+      <div class="grid three">
+        <% o.picks.forEach(p => { %>
+          <article class="card">
+            <span class="tag"><%= p.mealSlot %></span>
+            <h2><%= p.name %></h2>
+            <p class="price"><%= rupiah(p.price) %></p>
+            <p class="muted">Protein <%= p.protein %> g, <%= p.calories %> kkal, rating <%= p.rating %></p>
+          </article>
+        <% }) %>
+      </div>
+      <section class="card">
+        <p><strong>Total <%= rupiah(o.price) %></strong> dari <%= rupiah(result.budget) %>, skor gizi <%= o.score.toFixed(2) %></p>
+        <progress value="<%= o.price %>" max="<%= result.budget %>"></progress>
+        <% if (!n) { %>
+          <h2>Penjelasan <%= result.explanation.source === 'ai' ? 'AI' : 'otomatis' %></h2>
+          <p><%= result.explanation.text %></p>
+        <% } %>
+      </section>
+    </div>
+  <% }) %>
+  <% if (result.options.length > 1) { %><button type="button" id="next-option">Menu lain</button><% } %>
+<% } %>
+<%- include('partials/footer') %>

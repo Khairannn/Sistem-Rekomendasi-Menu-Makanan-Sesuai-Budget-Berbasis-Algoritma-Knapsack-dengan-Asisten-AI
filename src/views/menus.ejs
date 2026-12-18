@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+<h1>Kelola menu</h1>
+<% if (error) { %><p class="alert"><%= error %></p><% } %>
+<form class="card" method="post" action="<%= edit ? '/menus/' + edit.id : '/menus' %>">
+  <h2><%= edit ? 'Ubah menu' : 'Tambah menu' %></h2>
+  <div class="grid three">
+    <label>Nama <input name="name" required value="<%= edit ? edit.name : '' %>"></label>
+    <label>Waktu
+      <select name="mealSlot">
+        <% ['sarapan', 'siang', 'malam'].forEach(s => { %><option <%= edit && edit.mealSlot === s ? 'selected' : '' %>><%= s %></option><% }) %>
+      </select>
+    </label>
+    <label>Harga <input type="number" name="price" min="500" step="500" required value="<%= edit ? edit.price : '' %>"></label>
+    <label>Protein (g) <input type="number" name="protein" min="0" required value="<%= edit ? edit.protein : '' %>"></label>
+    <label>Kalori <input type="number" name="calories" min="0" required value="<%= edit ? edit.calories : '' %>"></label>
+    <label>Rating <input type="number" name="rating" min="0" max="5" step="0.1" required value="<%= edit ? edit.rating : '' %>"></label>
+  </div>
+  <fieldset>
+    <legend>Alergen</legend>
+    <% allergens.forEach(a => { %>
+      <label class="check"><input type="checkbox" name="allergens" value="<%= a.id %>" <%= edit && edit.Allergens.some(x => x.id === a.id) ? 'checked' : '' %>> <%= a.name %></label>
+    <% }) %>
+  </fieldset>
+  <button>Simpan</button> <% if (edit) { %><a href="/menus">Batal</a><% } %>
+</form>
+<div class="scroll"><table>
+  <tr><th>Menu</th><th>Waktu</th><th>Harga</th><th>Alergen</th><th>Aksi</th></tr>
+  <% menus.forEach(m => { %>
+    <tr>
+      <td><%= m.name %></td><td><%= m.mealSlot %></td><td><%= rupiah(m.price) %></td>
+      <td><%= m.Allergens.map(a => a.name).join(', ') || '-' %></td>
+      <td class="actions">
+        <a href="/menus?edit=<%= m.id %>">Ubah</a>
+        <form method="post" action="/menus/<%= m.id %>/delete" data-confirm="Hapus menu ini? Menu juga hilang dari riwayat."><button class="link danger">Hapus</button></form>
+      </td>
+    </tr>
+  <% }) %>
+</table></div>
+<%- include('partials/footer') %>

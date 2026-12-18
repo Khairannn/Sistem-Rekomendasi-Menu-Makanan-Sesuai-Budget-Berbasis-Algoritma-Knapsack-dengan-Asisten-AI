@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<h1>Riwayat rekomendasi</h1>
+<% if (!list.length) { %><p class="muted">Belum ada riwayat. Cari menu dulu di halaman Rekomendasi.</p><% } else { %>
+<div class="scroll"><table>
+  <tr><th>Waktu</th><th>Budget</th><th>Menu</th><th>Total</th><th>Skor</th></tr>
+  <% list.forEach(r => { %>
+    <tr>
+      <td><%= r.createdAt.toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) %></td>
+      <td><%= rupiah(r.budget) %></td>
+      <td><%= r.RecommendationItems.map(i => i.Menu.name).join(', ') %></td>
+      <td><%= rupiah(r.totalPrice) %></td>
+      <td><%= r.score.toFixed(2) %></td>
+    </tr>
+  <% }) %>
+</table></div>
+<% } %>
+<%- include('partials/footer') %>

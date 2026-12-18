@@ -1,0 +1,22 @@
+{
+  "name": "nutriknap",
+  "version": "1.0.0",
+  "description": "Sistem Rekomendasi Menu Makanan Sesuai Budget Berbasis Algoritma Knapsack dengan Asisten AI",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "seed": "node src/seeders/seed.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "sequelize": "^6.37.8",
+    "sqlite3": "^6.0.1"
+  }
+}
