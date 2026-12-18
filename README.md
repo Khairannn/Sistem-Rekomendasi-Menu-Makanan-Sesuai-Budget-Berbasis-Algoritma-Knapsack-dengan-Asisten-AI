@@ -5,7 +5,7 @@ Nama aplikasi: NutriKnap. Express, EJS, Sequelize (SQLite), Multiple-Choice Knap
 ## Instalasi
 Butuh Node.js 20.12 atau lebih baru.
 
-1. `git clone [URL repositori]` lalu masuk ke folder proyek
+1. `git clone [https://github.com/Khairannn/Sistem-Rekomendasi-Menu-Makanan-Sesuai-Budget-Berbasis-Algoritma-Knapsack-dengan-Asisten-AI]` lalu masuk ke folder proyek
 2. `npm install`
 3. Salin `.env.example` menjadi `.env`. Isi `SESSION_SECRET` dan `GEMINI_API_KEY` (dari Google AI Studio).
 4. `npm run seed` (membuat database dan data contoh; menghapus data lama)
